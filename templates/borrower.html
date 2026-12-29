@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Borrower Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>Microfinance Platform</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <h1>Borrower Details</h1>
+
+        <section class="detail-card">
+            <h2>{{ borrower.full_name }}</h2>
+            <p><b>Borrower ID:</b> {{ borrower.id }}</p>
+            <p><b>Identity Number:</b> {{ borrower.identity_number }}</p>
+            <p><b>Phone:</b> {{ borrower.phone }}</p>
+            <p><b>Bank:</b> {{ borrower.bank_name }}</p>
+            <p><b>Bank Account:</b> {{ borrower.bank_account }}</p>
+            <p><b>Loan Amount:</b> Rs. {{ "{:,.0f}".format(borrower.loan_amount) }}</p>
+            <p><b>Loan Status:</b> {{ borrower.loan_status }}</p>
+        </section>
+
+        <h2>Repayment History</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Payment Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in repayments %}
+                    <tr>
+                        <td>{{ payment.payment_date }}</td>
+                        <td>Rs. {{ "{:,.2f}".format(payment.amount) }}</td>
+                        <td>{{ payment.status }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No repayment records available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            <a href="{{ url_for('borrower_api', borrower_id=borrower.id) }}">
+                View JSON API Record
+            </a>
+        </p>
+    </main>
+</body>
+</html>

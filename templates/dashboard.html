@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microfinance Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Microfinance Lending Dashboard</h1>
+            <nav>
+                <a href="{{ url_for('register') }}">Add Borrower</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="summary">
+            <div class="card">
+                <h2>Total Borrowers</h2>
+                <p>{{ total }}</p>
+            </div>
+            <div class="card">
+                <h2>Active Loans</h2>
+                <p>{{ active }}</p>
+            </div>
+        </section>
+
+        <h2>Borrower Records</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Identity Number</th>
+                        <th>Bank</th>
+                        <th>Bank Account</th>
+                        <th>Loan Amount</th>
+                        <th>Status</th>
+                        <th>Record</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for borrower in borrowers %}
+                    <tr>
+                        <td>{{ borrower.id }}</td>
+                        <td>{{ borrower.full_name }}</td>
+                        <td>{{ borrower.identity_number }}</td>
+                        <td>{{ borrower.bank_name }}</td>
+                        <td>{{ borrower.bank_account }}</td>
+                        <td>{{ borrower.loan_amount }}</td>
+                        <td>{{ borrower.loan_status }}</td>
+                        <td>
+                            <a href="{{ url_for('borrower_detail', borrower_id=borrower.id) }}">
+                                View Record
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

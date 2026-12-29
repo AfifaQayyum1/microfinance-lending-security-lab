@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Borrower</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>Microfinance Platform</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <h1>Register New Sample Borrower</h1>
+        <p>Use fictional information only.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="form-card">
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+
+            <label>Identity Number (Demo ID)</label>
+            <input type="text" name="identity_number"
+                   placeholder="DEMO-ID-0026" required>
+
+            <label>Phone (Sample)</label>
+            <input type="text" name="phone"
+                   placeholder="0300-TEST-0026" required>
+
+            <label>Bank Name (Fictional)</label>
+            <input type="text" name="bank_name" required>
+
+            <label>Bank Account (Test Identifier)</label>
+            <input type="text" name="bank_account"
+                   placeholder="TEST-ACCOUNT-000026" required>
+
+            <label>Loan Amount</label>
+            <input type="number" name="loan_amount"
+                   min="1" max="1000000" required>
+
+            <button type="submit">Register Borrower</button>
+        </form>
+    </main>
+</body>
+</html>

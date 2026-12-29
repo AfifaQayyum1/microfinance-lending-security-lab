@@ -49,3 +49,37 @@ See SCOPE.md for the complete authorisation statement.
 ## Project Status
 
 Task 1: Application development in progress.
+## How to Run the Application
+
+1. Open project directory:
+   cd ~/projects/microfinance-lending-security-lab
+
+2. Activate environment:
+   source .venv/bin/activate
+
+3. Generate sample data:
+   python generate_data.py
+
+4. Start application:
+   python app.py
+
+5. Open browser:
+   http://127.0.0.1:5000
+
+## Demo Login
+
+Username: admin
+Password: ChangeMe-Lab-Only-2026
+
+## Application Pages
+
+- Login
+- Borrower Dashboard
+- Borrower Registration
+- Borrower Details
+- Repayment History
+- JSON API
+
+## Project Status
+
+Task 1: Local sample application development and initial testing completed.
