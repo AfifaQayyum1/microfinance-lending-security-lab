@@ -45,10 +45,7 @@ sample application.
 NO OTHER SYSTEM WILL BE TOUCHED.
 
 See SCOPE.md for the complete authorisation statement.
-
-## Project Status
-
-Task 1: Application development in progress.
+.
 ## How to Run the Application
 
 1. Open project directory:
@@ -68,8 +65,8 @@ Task 1: Application development in progress.
 
 ## Demo Login
 
-Username: admin
-Password: ChangeMe-Lab-Only-2026
+Demo credentials are provided separately for authorised local lab testing.
+Do not publish passwords or secrets in this repository.
 
 ## Application Pages
 
