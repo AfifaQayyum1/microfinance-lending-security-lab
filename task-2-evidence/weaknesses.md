@@ -9,8 +9,8 @@ Data: Fictional test records only
 ## W-01 – Broad Dashboard Data Exposure
 
 File: app.py
-Lines: 99–132
-SQL query: Lines 106–114
+Lines: 109–142
+SQL query: Lines 117–124
 
 Observation:
 The dashboard query retrieves borrower records without
@@ -30,7 +30,7 @@ or tested. This is a code-review observation.
 ## W-02 – Borrower Detail Record-Level Authorisation
 
 File: app.py
-Lines: 180–204
+Lines: 190–214
 
 Observation:
 The borrower detail route checks authentication and whether
@@ -50,7 +50,7 @@ not been independently tested.
 ## W-03 – API Record-Level Authorisation
 
 File: app.py
-Lines: 207–232
+Lines: 217–242
 
 Observation:
 The borrower API requires login and checks whether the
@@ -72,8 +72,15 @@ File: app.py
 Historical lines: 11–14
 
 Observation:
-The application contains a hardcoded fallback secret key
-used when LAB_SECRET_KEY is not configured.
+A hardcoded fallback secret key existed in historical
+app.py code. It was identified in Git commit
+10f2f588d97c0c2a8a03b999bd819f6df5fed9e3.
+
+Current status:
+The fallback has been removed from current app.py.
+LAB_SECRET_KEY is now loaded from the local environment
+using python-dotenv. The local .env file is Git-ignored.
+The historical commit remains in Git history.
 
 Potential Impact:
 If deployed using the fallback value, knowledge of that
@@ -83,8 +90,9 @@ Evidence:
 The historical hardcoded value was verified in Git history.
 
 Limitation:
-This finding documents the historical code. It does not
-claim that a production system was accessed.
+This finding documents historical code, not a current
+hardcoded fallback. The existing admin password was not
+rotated as part of this change. No production system was accessed.
 
 ## W-05 – Session Cookie Hardening Not Configured
 
