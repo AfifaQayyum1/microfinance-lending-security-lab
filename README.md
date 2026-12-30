@@ -104,3 +104,25 @@ All testing uses fictional data in a local environment.
 ## Dashboard UI Improvement (30 December 2026)
 
 Improved the borrower dashboard layout and styling. Added responsive summary cards for total borrowers and active loans, improved table presentation, and adjusted navigation button styling. Tested the updated dashboard locally using fictional borrower records.
+
+## Task 2 – Security Assessment Evidence
+
+The following defensive review documents are available:
+
+- `task-2-evidence/weaknesses.md` – Security weaknesses register and preliminary risk ranking.
+- `task-2-evidence/evidence-log.md` – Local assessment evidence log.
+- `task-2-evidence/remediation/remediation-report.md` – Security configuration changes and review.
+- `task-2-evidence/runtime/authorization-schema-review.md` – User roles and borrower ownership schema review.
+- `task-2-evidence/runtime/cookie-config-after.txt` – Runtime cookie configuration evidence.
+- `task-2-evidence/monitoring/` – Failed-login detection script, sample logs and monitoring plan.
+
+### Assessment Limitations
+
+This assessment includes code and configuration review of the local sample application.
+
+Four deliberately seeded weaknesses have not been independently verified.
+No SQL injection, unauthorized borrower access or session compromise was demonstrated.
+
+The historical hardcoded secret was identified in Git history and removed from the current application code. The historical commit remains in repository history.
+
+All assessment activities were restricted to the local lab and fictional sample data.
