@@ -37,6 +37,16 @@
         </section>
 
         <h2>Borrower Records</h2>
+<form method="GET" action="{{ url_for('dashboard') }}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search borrower by name"
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+    <a href="{{ url_for('dashboard') }}">Clear</a>
+</form>
 
         <div class="table-container">
             <table>

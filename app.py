@@ -101,11 +101,21 @@ def logout():
 def dashboard():
     conn = get_db()
 
-    borrowers = conn.execute(
-        "SELECT * FROM borrowers ORDER BY id"
-    ).fetchall()
+    search = request.args.get("search", "").strip()
 
-    total = len(borrowers)
+    if search:
+        borrowers = conn.execute(
+            "SELECT * FROM borrowers WHERE full_name LIKE ? ORDER BY id",
+            (f"%{search}%",)
+        ).fetchall()
+    else:
+        borrowers = conn.execute(
+            "SELECT * FROM borrowers ORDER BY id"
+        ).fetchall()
+
+    total = conn.execute(
+        "SELECT COUNT(*) FROM borrowers"
+    ).fetchone()[0]
 
     active = conn.execute(
         "SELECT COUNT(*) FROM borrowers WHERE loan_status = 'Active'"
@@ -117,7 +127,8 @@ def dashboard():
         "dashboard.html",
         borrowers=borrowers,
         total=total,
-        active=active
+        active=active,
+        search=search
     )
 
 

@@ -9,7 +9,7 @@ Data: Fictional test records only
 ## W-01 – Excessive Dashboard Data Exposure
 
 File: app.py
-Lines: 101–105
+Lines: 101–114
 
 Observation:
 The dashboard retrieves all borrower records using SELECT *.
@@ -22,7 +22,7 @@ the records they may need.
 ## W-02 – Missing Borrower-Level Authorisation
 
 File: app.py
-Lines: 171–183
+Lines: 180-191
 
 Observation:
 The borrower detail route checks whether a borrower exists
@@ -36,7 +36,7 @@ permission check.
 ## W-03 – Missing API Record-Level Authorisation
 
 File: app.py
-Lines: 197–202
+Lines: 207-218
 
 Observation:
 The API requires authentication but does not perform a
@@ -49,7 +49,7 @@ record-level authorisation.
 ## W-04 – Hardcoded Fallback Secret Key
 
 File: app.py
-Lines: 10–12
+Lines: 11-14
 
 Observation:
 The application uses a hardcoded fallback secret key when
@@ -68,3 +68,27 @@ No external systems or real customer data were tested.
 These are preliminary code-review findings. Their
 reproducibility and actual impact must be documented
 in the Task 2 evidence report.
+
+## W-05 – Session Cookie Hardening Not Configured
+
+File: app.py
+Lines: Runtime configuration inspection; no explicit cookie settings in app.py
+
+Observation:
+The Flask session cookie configuration has
+SESSION_COOKIE_SECURE set to False and
+SESSION_COOKIE_SAMESITE set to None.
+
+HTTPONLY is enabled, which is a positive security
+setting. However, the Secure and SameSite settings
+are not explicitly hardened.
+
+Potential Impact:
+In a production HTTPS deployment, cookies may lack
+the intended transport and cross-site protections.
+This is a configuration weakness, not proof of
+session hijacking.
+
+Evidence:
+Verified using Flask application configuration
+inspection in the local test environment.

@@ -56,12 +56,61 @@ GET /api/borrowers/2?utm_source=chatgpt.com HTTP/1.1 200
 
 ## Evidence Limitations
 
-- These tests were performed using the local test account.
-- Successful access while logged in does not independently prove IDOR.
-- Unauthorised borrower access has not yet been verified.
-- Screenshots have not yet been added.
-- Search injection and Git history evidence are pending.
+- Testing was performed using the local test account and fictional records.
+- Successful authenticated access does not independently prove IDOR.
+- Missing record-level authorization was identified through code review; unauthorized access was not independently tested.
+- Screenshots were not collected; requests, responses and code review notes are documented in this log.
+- Git history evidence for the hardcoded fallback secret is verified in E-05.
+- Borrower search functionality is verified in E-06.
+- Search uses parameterized SQL; SQL injection was not demonstrated or seeded.
 
 ## Scope
 
 All testing was performed against the locally hosted lab application using fictional sample records. No external system was tested.
+## E-05 – Hardcoded Secret in Git History
+
+Status: Verified
+
+File: app.py
+Lines: 12–14
+
+Finding:
+A hardcoded fallback Flask secret key was present in the initial application commit.
+
+Historical value:
+***REMOVED***
+
+Commit:
+10f2f588d97c0c2a8a03b999bd819f6df5fed9e3
+
+Author: Afifa Qayyum
+Commit date: 29 December 2026
+
+Verification:
+The historical source was inspected using git show.
+The secret value was confirmed in the initial commit.
+
+## E-06 – Borrower Search Functionality Test
+
+Status: Passed
+
+Endpoint:
+GET /dashboard?search=Fatima
+
+Test:
+Searched for a fictional borrower using the dashboard search form.
+
+Expected Result:
+Only matching borrower records should be displayed.
+
+Observed Result:
+Fatima Iqbal was displayed with borrower ID 2.
+Dashboard summary showed 25 total borrowers
+and 8 active loans.
+
+SQL Safety:
+The search query uses parameterized SQL.
+No SQL injection vulnerability was demonstrated.
+
+Environment:
+Local Flask application with fictional test data.
