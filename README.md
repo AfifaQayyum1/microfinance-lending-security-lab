@@ -80,3 +80,7 @@ Do not publish passwords or secrets in this repository.
 ## Project Status
 
 Task 1: Local sample application development and initial testing completed.
+
+## Dashboard UI Improvement (30 December 2026)
+
+Improved the borrower dashboard layout and styling. Added responsive summary cards for total borrowers and active loans, improved table presentation, and adjusted navigation button styling. Tested the updated dashboard locally using fictional borrower records.
