@@ -81,7 +81,9 @@ Finding:
 A hardcoded fallback Flask secret key was present in the initial application commit.
 
 Historical value:
-***REMOVED***
+[REDACTED – hardcoded lab secret]
+
+The historical value is intentionally not reproduced in this report.
 
 Commit:
 10f2f588d97c0c2a8a03b999bd819f6df5fed9e3
