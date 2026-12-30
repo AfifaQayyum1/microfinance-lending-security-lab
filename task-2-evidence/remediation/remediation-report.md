@@ -43,8 +43,7 @@ The review was limited to a locally hosted application using fictional borrower 
 **Recommendation:**
 - Apply the same authorisation policy to API routes as web pages.
 - Return only the minimum necessary borrower information.
-- Review API responses for unnecessary sensitive
- fields.
+- Review API responses for unnecessary sensitive fields.
 
 **Verification:** Code-review observation only.
 
@@ -58,7 +57,9 @@ The review was limited to a locally hosted application using fictional borrower 
 - Rotate any secret that may have been exposed.
 - Avoid committing `.env` files or credentials.
 
-**Verification:** Historical Git evidence confirmed the previous hardcoded value.
+**Implementation:** The hardcoded fallback was removed from the current `app.py`. Flask now loads `LAB_SECRET_KEY` from the environment using `python-dotenv`. A local `.env` file was created and confirmed ignored by Git.
+
+**Verification:** Application import confirmed that a secret key is loaded. Python syntax check passed. The actual secret value was not displayed. The historical Git commit still contains the earlier fallback; this change does not erase Git history. The existing admin password was not rotated.
 
 ### W-05 – Session Cookie Configuration
 
@@ -73,7 +74,7 @@ The review was limited to a locally hosted application using fictional borrower 
 - Keep HttpOnly enabled.
 - Review session expiration and logout behaviour.
 
-**Verification:** Runtime configuration was recorded. No session compromise was demonstrated.
+**Verification:** Current runtime configuration was saved in `task-2-evidence/runtime/cookie-config-after.txt`. HttpOnly is enabled. Secure and SameSite settings still need improvement. No session compromise was demonstrated.
 
 ## 3. SQL Search Review
 
@@ -97,7 +98,10 @@ The borrower search uses parameterized SQL queries.
 - The application uses fictional sample data.
 - Testing was restricted to the local Ubuntu WSL2 environment.
 - Some findings are code-review observations rather than independently verified vulnerabilities.
-- Remediation implementation and before/after verification remain pending.
+- The hardcoded fallback secret remediation has been implemented and configuration loading verified.
+- Session-cookie hardening remains pending; current runtime values are documented.
+- Borrower-level authorization changes have not been implemented or independently tested.
+- No complete measured before/after security comparison is available yet.
 
 ## 6. Conclusion
 
