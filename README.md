@@ -94,7 +94,7 @@ Completed activities:
 Security Note:
 Borrower search uses parameterized SQL queries.
 SQL injection was not demonstrated.
-IDOR was identified through code review but not independently tested.
+Record-level authorisation gaps were identified through code review; unauthorised access was not independently tested.
 
 All testing uses fictional data in a local environment.
 

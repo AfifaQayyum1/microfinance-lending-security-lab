@@ -6,89 +6,128 @@ Environment: Local Ubuntu WSL2
 Application: Flask + SQLite
 Data: Fictional test records only
 
-## W-01 – Excessive Dashboard Data Exposure
+## W-01 – Broad Dashboard Data Exposure
 
 File: app.py
-Lines: 101–114
+Lines: 99–132
+SQL query: Lines 106–114
 
 Observation:
-The dashboard retrieves all borrower records using SELECT *.
-There is no borrower-level filtering in this query.
+The dashboard query retrieves borrower records without
+borrower-level filtering when no search term is provided.
+The dashboard is protected by login_required.
 
 Potential Impact:
-Authenticated users can view borrower information beyond
-the records they may need.
+If the application is intended to restrict users to
+specific borrower records, displaying all records could
+expose information beyond their assigned responsibilities.
 
-## W-02 – Missing Borrower-Level Authorisation
+Limitation:
+The current lab uses a single administrative account.
+No separate borrower-level access policy has been implemented
+or tested. This is a code-review observation.
+
+## W-02 – Borrower Detail Record-Level Authorisation
 
 File: app.py
-Lines: 180-191
+Lines: 180–204
 
 Observation:
-The borrower detail route checks whether a borrower exists
-but does not verify whether the logged-in user is authorised
-to access that borrower.
+The borrower detail route checks authentication and whether
+the requested borrower exists. It does not contain a
+separate borrower-level permission check.
 
 Potential Impact:
-A logged-in user may access records without a record-level
-permission check.
+In a multi-user deployment with record-specific access
+requirements, this could allow access beyond a user's
+assigned records.
 
-## W-03 – Missing API Record-Level Authorisation
+Limitation:
+The current lab does not implement borrower ownership
+or separate user permissions. Unauthorized access has
+not been independently tested.
+
+## W-03 – API Record-Level Authorisation
 
 File: app.py
-Lines: 207-218
+Lines: 207–232
 
 Observation:
-The API requires authentication but does not perform a
-borrower ownership or permission check.
+The borrower API requires login and checks whether the
+borrower exists. No separate borrower-level permission
+check is present in this route.
 
 Potential Impact:
-Authenticated users may retrieve borrower records without
-record-level authorisation.
+In a multi-user deployment with record-specific access
+requirements, borrower information could be exposed
+beyond a user's assigned permissions.
+
+Limitation:
+The current lab uses a single administrative account.
+Unauthorized API access has not been independently tested.
 
 ## W-04 – Hardcoded Fallback Secret Key
 
 File: app.py
-Lines: 11-14
+Historical lines: 11–14
 
 Observation:
-The application uses a hardcoded fallback secret key when
-LAB_SECRET_KEY is not configured.
+The application contains a hardcoded fallback secret key
+used when LAB_SECRET_KEY is not configured.
 
 Potential Impact:
-If deployed with the fallback value, session security
-could be weakened.
+If deployed using the fallback value, knowledge of that
+value could weaken the protection of Flask sessions.
 
-## Testing Scope
+Evidence:
+The historical hardcoded value was verified in Git history.
 
-All observations relate only to the locally hosted
-fictional application and synthetic borrower records.
-No external systems or real customer data were tested.
-
-These are preliminary code-review findings. Their
-reproducibility and actual impact must be documented
-in the Task 2 evidence report.
+Limitation:
+This finding documents the historical code. It does not
+claim that a production system was accessed.
 
 ## W-05 – Session Cookie Hardening Not Configured
 
 File: app.py
-Lines: Runtime configuration inspection; no explicit cookie settings in app.py
+Reference: Runtime Flask configuration inspection
 
 Observation:
-The Flask session cookie configuration has
-SESSION_COOKIE_SECURE set to False and
-SESSION_COOKIE_SAMESITE set to None.
-
-HTTPONLY is enabled, which is a positive security
-setting. However, the Secure and SameSite settings
-are not explicitly hardened.
+SESSION_COOKIE_SECURE was False and
+SESSION_COOKIE_SAMESITE was None in the local test
+configuration. SESSION_COOKIE_HTTPONLY was True.
 
 Potential Impact:
-In a production HTTPS deployment, cookies may lack
-the intended transport and cross-site protections.
-This is a configuration weakness, not proof of
-session hijacking.
+A production HTTPS deployment should use appropriate
+cookie protections to reduce exposure of session cookies.
 
-Evidence:
-Verified using Flask application configuration
-inspection in the local test environment.
+Limitation:
+This is a configuration observation. It is not proof
+of session hijacking or unauthorized session access.
+
+## Preliminary Risk Ranking
+
+The following ranking is based on potential impact if the
+application were deployed with the relevant access model.
+It is not a ranking of confirmed exploitation.
+
+1. W-01 – Broad dashboard data exposure.
+2. W-02 – Borrower detail record-level authorisation gap.
+3. W-03 – API record-level authorisation gap.
+4. W-04 – Hardcoded fallback secret key.
+5. W-05 – Session cookie hardening.
+
+## Testing Scope and Limitations
+
+- Testing was limited to the locally hosted lab application.
+- All borrower records are fictional and synthetic.
+- No external systems or real customer data were tested.
+- Successful authenticated requests do not independently
+  prove unauthorized access.
+- W-02 and W-03 are code-review observations, not verified
+  unauthorized-access demonstrations.
+- The borrower search uses parameterized SQL queries.
+- SQL injection was not demonstrated.
+- W-04 was verified through historical Git evidence.
+- W-05 was identified through runtime configuration inspection.
+- These findings should not be interpreted as proof that
+  a real financial system is vulnerable.
