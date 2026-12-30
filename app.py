@@ -2,16 +2,21 @@ import os
 import sqlite3
 from functools import wraps
 
+from dotenv import load_dotenv
+
 from flask import (
     Flask, render_template, request,
     redirect, url_for, session, flash, jsonify
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = os.environ.get(
-    "LAB_SECRET_KEY", "***REMOVED***"
-)
+app.config["SECRET_KEY"] = os.environ.get("LAB_SECRET_KEY")
+
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("LAB_SECRET_KEY must be configured.")
 
 DB_NAME = "database.db"
 
@@ -38,9 +43,14 @@ def init_app_database():
     ).fetchone()
 
     if user is None:
-        password = os.environ.get(
-            "LAB_ADMIN_PASSWORD", "ChangeMe-Lab-Only-2026"
-        )
+        password = os.environ.get("LAB_ADMIN_PASSWORD")
+
+        if not password:
+            conn.close()
+            raise RuntimeError(
+                "LAB_ADMIN_PASSWORD must be configured for initial setup."
+            )
+
         conn.execute(
             "INSERT INTO users (username, password_hash) VALUES (?, ?)",
             ("admin", generate_password_hash(password))
