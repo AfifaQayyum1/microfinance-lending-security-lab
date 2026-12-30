@@ -84,6 +84,9 @@ Task 1: Local sample application development and initial testing completed.
 Task 2: Security assessment documentation and initial evidence collection completed. Further validation and remaining deliverables are pending.
 
 Completed activities:
+- Created a Python script to detect repeated failed login events.
+- Tested the monitoring script using fictional sample authentication logs.
+- Added a failed login monitoring plan and security remediation report.
 - Reviewed dashboard data exposure.
 - Reviewed borrower detail and JSON API authorisation.
 - Identified a hardcoded fallback secret in Git history.
