@@ -51,8 +51,11 @@ Observed response:
 - JSON response returned borrower information.
 - Response included borrower ID, name, bank details, loan amount, loan status and repayment history.
 
-Observed server log:
-GET /api/borrowers/2?utm_source=chatgpt.com HTTP/1.1 200
+Evidence source:
+Authenticated API response observed during local testing.
+
+Log verification:
+No matching saved server log entry was available.
 
 ## Evidence Limitations
 
