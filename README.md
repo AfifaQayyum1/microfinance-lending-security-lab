@@ -45,7 +45,7 @@ sample application.
 NO OTHER SYSTEM WILL BE TOUCHED.
 
 See SCOPE.md for the complete authorisation statement.
-.
+
 ## How to Run the Application
 
 1. Open project directory:
@@ -80,6 +80,23 @@ Do not publish passwords or secrets in this repository.
 ## Project Status
 
 Task 1: Local sample application development and initial testing completed.
+
+Task 2: Security assessment evidence and weaknesses register documented.
+
+Completed activities:
+- Reviewed dashboard data exposure.
+- Reviewed borrower detail and JSON API authorisation.
+- Identified a hardcoded fallback secret in Git history.
+- Reviewed session cookie security configuration.
+- Added and tested borrower name search.
+- Documented security findings, evidence and testing limitations.
+
+Security Note:
+Borrower search uses parameterized SQL queries.
+SQL injection was not demonstrated.
+IDOR was identified through code review but not independently tested.
+
+All testing uses fictional data in a local environment.
 
 ## Dashboard UI Improvement (30 December 2026)
 
