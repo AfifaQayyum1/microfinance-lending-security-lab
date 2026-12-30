@@ -81,7 +81,7 @@ Do not publish passwords or secrets in this repository.
 
 Task 1: Local sample application development and initial testing completed.
 
-Task 2: Security assessment evidence and weaknesses register documented.
+Task 2: Security assessment documentation and initial evidence collection completed. Further validation and remaining deliverables are pending.
 
 Completed activities:
 - Reviewed dashboard data exposure.
