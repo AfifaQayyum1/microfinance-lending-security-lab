@@ -119,3 +119,57 @@ No SQL injection vulnerability was demonstrated.
 
 Environment:
 Local Flask application with fictional test data.
+
+## E-07 – Dashboard HTTP Response Log
+
+Date: 31 December 2026
+Environment: Local Flask application
+
+Request:
+GET /dashboard HTTP/1.1
+
+Observed server log:
+127.0.0.1 - - [31/Dec/2026 12:07:42] "GET /dashboard HTTP/1.1" 200 -
+
+Result:
+The authenticated dashboard request returned HTTP 200.
+
+Limitation:
+This confirms successful authenticated dashboard access.
+It does not independently establish unauthorized access.
+
+## E-08 – Borrower Detail HTTP Response Log
+
+Date: 31 December 2026
+Environment: Local Flask application
+
+Request:
+GET /borrower/2 HTTP/1.1
+
+Observed server log:
+127.0.0.1 - - [31/Dec/2026 12:11:41] "GET /borrower/2 HTTP/1.1" 200 -
+
+Result:
+The authenticated local test account received HTTP 200.
+
+Limitation:
+This confirms normal authenticated access only.
+It does not prove unauthorized borrower access or IDOR.
+
+## E-09 – Borrower API HTTP Response Log
+
+Date: 31 December 2026
+Environment: Local Flask application
+
+Request:
+GET /api/borrowers/2 HTTP/1.1
+
+Observed server log:
+127.0.0.1 - - [31/Dec/2026 12:18:38] "GET /api/borrowers/2 HTTP/1.1" 200 -
+
+Result:
+The authenticated local test account received HTTP 200 from the borrower API.
+
+Limitation:
+This confirms normal authenticated API access only.
+It does not prove unauthorized API access or IDOR.
