@@ -1,29 +1,25 @@
-# SQL Injection Verification
+# W-06 – Borrower Search SQL Injection Verification
 
-Project: Microfinance Lending Security Lab
-Environment: Local Ubuntu WSL2
-Date: 31 December 2026
+Application: Original Flask application
+File: app.py
+Route: GET /dashboard
+Parameter: search
 
-## Test
+## Code Review
+The search query currently uses a parameterized LIKE ? placeholder.
+The search value is passed separately to conn.execute.
 
-Reviewed the borrower search query in app.py.
-The query uses a parameter placeholder (`?`) and passes
-the search value separately as a parameter.
+## Browser Test
+A single quote was entered in the dashboard search field.
+The dashboard returned normally with no visible SQL error.
 
-A harmless SQL-like search string was tested against the
-same parameterized SQLite query.
+## Backup
+The original application backup is preserved at:
+task-2-evidence/backups/app-before-sqli-seed.py
+
+## Fixed Application
+fixed_app.py remains unchanged and uses parameterized SQL.
 
 ## Result
-
-The input was treated as search data rather than executable SQL.
-No SQL injection was demonstrated.
-
-## Conclusion
-
-The current borrower search implementation was not found
-vulnerable to SQL injection in this test.
-
-This is a local code and query verification, not a claim
-that every part of the application is free from SQL injection.
-
-All data was fictional. No external system was tested.
+W-06 has not been demonstrated as an active SQL injection vulnerability.
+No SQL injection or data exposure is claimed.

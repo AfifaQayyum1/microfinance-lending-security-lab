@@ -163,3 +163,27 @@ fictional local lab.
 
 See runtime/idor-verification.md and evidence-log.md E-11.
 This does not establish access to real customer records or external systems.
+
+## W-06 – Borrower Search SQL Injection (Not Demonstrated)
+
+File: app.py
+Route: GET /dashboard
+Parameter: search
+Reference: Lines 124–128
+Evidence: runtime/sql-injection-verification.md
+
+Observation:
+The current search query uses a parameterized LIKE ?
+placeholder and passes the search value separately to
+conn.execute.
+
+Test result:
+A single quote was entered in the dashboard search field.
+The page returned normally, with no visible SQL error.
+
+Current status:
+SQL injection was not demonstrated. The current query
+remains parameterized. This entry is pending further
+verification and is not a confirmed vulnerability.
+
+No SQL injection or data exposure is claimed.
