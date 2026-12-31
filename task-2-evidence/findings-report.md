@@ -39,7 +39,7 @@ Unauthorized cross-user access was not demonstrated.
 
 **Observed response:** HTTP 200. The application displayed
 fictional borrower ID 2 for the authenticated local test account.
-
+**Evidence reference:** E-08 in evidence-log.md.
 **Potential attacker gain:** In a multi-user system, missing
 record-level authorization could expose records outside a user's
 responsibilities.
@@ -55,12 +55,11 @@ or defined record-level permission policy. IDOR is not confirmed.
 
 **Observed response:** HTTP 200. The API returned fictional
 borrower information and repayment history.
-
+**Evidence reference:** E-09 in evidence-log.md.
 **Potential attacker gain:** Excessive API permissions could
 allow access to borrower information beyond assigned duties.
 
 **Limitation:** Unauthorized API access was not demonstrated.
-No matching saved server log entry was available.
 
 ### F-04 – Historical Hardcoded Secret
 **Related weakness:** W-04  
