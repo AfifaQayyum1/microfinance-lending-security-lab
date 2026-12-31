@@ -173,3 +173,48 @@ The authenticated local test account received HTTP 200 from the borrower API.
 Limitation:
 This confirms normal authenticated API access only.
 It does not prove unauthorized API access or IDOR.
+
+
+## E-10 – Current Task 2 Session Cookie Configuration
+
+**Date:** 31 December 2026
+**Environment:** Local Ubuntu WSL2
+**Application:** Flask local lab
+
+**Configuration inspection:**
+- SESSION_COOKIE_HTTPONLY = False
+- SESSION_COOKIE_SECURE = False
+- SESSION_COOKIE_SAMESITE = None
+
+**Evidence file:** `runtime/cookie-config-task2.txt`
+
+**Result:** The three session cookie settings were confirmed
+through the Flask application's runtime configuration.
+
+**Limitation:** This confirms weak configuration only. It does
+not demonstrate session theft, hijacking or unauthorised access.
+
+## E-11 – Record-Level Authorisation Verification
+
+Date: 31 December 2026
+Environment: Local Ubuntu WSL2
+Test account: reviewer
+Ownership check: Borrower 1 assigned to admin, not reviewer.
+
+Requests and observed responses:
+- GET /borrower/1 – HTTP 200 OK
+- GET /api/borrowers/1 – HTTP 200 OK
+
+Reviewer login returned HTTP 302, indicating the login flow redirected
+after authentication.
+
+Assessment:
+Both routes returned HTTP 200 for a borrower not assigned to the
+reviewer in the local borrower_access mapping. The routes do not
+enforce this ownership mapping.
+
+Evidence file:
+runtime/idor-verification.md
+
+Scope limitation:
+Fictional data and local application only. No external system was tested.

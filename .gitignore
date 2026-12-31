@@ -1,6 +1,18 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
-database.db
+
+# Environment secrets
 .env
-*-backup.md
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+
+# Local generated files
+instance/
+
+# Local README backup
+README-backup.md

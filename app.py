@@ -18,6 +18,14 @@ app.config["SECRET_KEY"] = os.environ.get("LAB_SECRET_KEY")
 if not app.config["SECRET_KEY"]:
     raise RuntimeError("LAB_SECRET_KEY must be configured.")
 
+# INTENTIONALLY WEAK SESSION CONFIGURATION
+# Local security assessment lab only. Fix during Task 3.
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=False,
+    SESSION_COOKIE_SECURE=False,
+    SESSION_COOKIE_SAMESITE=None,
+)
+
 DB_NAME = "database.db"
 
 

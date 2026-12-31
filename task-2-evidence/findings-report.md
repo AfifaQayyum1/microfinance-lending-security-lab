@@ -44,8 +44,11 @@ fictional borrower ID 2 for the authenticated local test account.
 record-level authorization could expose records outside a user's
 responsibilities.
 
-**Limitation:** The database has no borrower ownership field
-or defined record-level permission policy. IDOR is not confirmed.
+**Verification:** E-11 confirms reviewer received HTTP 200
+for borrower 1, assigned to admin but not reviewer.
+See task-2-evidence/runtime/idor-verification.md.
+
+**Potential impact:** Access to borrower records outside assigned permissions.
 
 ### F-03 – Borrower API Authorization Design Gap
 **Related weakness:** W-03  
@@ -59,7 +62,11 @@ borrower information and repayment history.
 **Potential attacker gain:** Excessive API permissions could
 allow access to borrower information beyond assigned duties.
 
-**Limitation:** Unauthorized API access was not demonstrated.
+**Verification:** E-11 confirms reviewer received HTTP 200
+from the API for borrower 1, not assigned to reviewer.
+See task-2-evidence/runtime/idor-verification.md.
+
+**Potential impact:** Access to borrower information and repayment history outside assigned permissions.
 
 ### F-04 – Historical Hardcoded Secret
 **Related weakness:** W-04  
@@ -79,16 +86,20 @@ application. The historical commit remains in Git history.
 
 **Related weakness:** W-05
 
-Recorded runtime settings:
+Current Task 2 runtime settings:
 
-- SESSION_COOKIE_HTTPONLY = True
+- SESSION_COOKIE_HTTPONLY = False
 - SESSION_COOKIE_SECURE = False
 - SESSION_COOKIE_SAMESITE = None
 
-These settings require production review. Secure cookie settings
-should be selected according to the HTTPS deployment environment.
+**Evidence:** `runtime/cookie-config-task2.txt`
 
-No session compromise was demonstrated.
+These settings were intentionally configured as weak for this
+local assessment. A production deployment should enable
+appropriate cookie protections, including HttpOnly, Secure
+under HTTPS, and a suitable SameSite policy.
+
+No session compromise or session hijacking was demonstrated.
 
 ## 4. Search Review
 
@@ -108,9 +119,11 @@ SQL injection was not demonstrated.
 - No session compromise was demonstrated.
 - A matching API server log entry was unavailable.
 - The historical secret was verified through Git history.
-- W-02 and W-03 are code-review observations, not confirmed IDOR.
-- Four deliberately seeded and independently verified weaknesses
-  have not yet been established by the available evidence.
+- E-11 independently verifies the detail and API ownership failures
+  using the local admin and reviewer accounts.
+- W-02 and W-03 are confirmed in the local lab through E-11.
+- SQL injection was not demonstrated or seeded.
+- Session compromise was not demonstrated.
 
 ## 6. Conclusion
 
@@ -118,7 +131,27 @@ The assessment identified broad data exposure concerns,
 record-level authorization design gaps, a historical hardcoded
 secret, and session-cookie configuration improvements.
 
-The report separates verified evidence from observations
-and unverified attack scenarios. Further controlled validation
-is required before claiming all four intended weaknesses
-have been seeded and proven.
+The report separates verified findings from unproven scenarios.
+Record-level authorization failures were verified in the local lab.
+SQL injection was not seeded or demonstrated.
+
+## Record-Level Authorisation – Verification Addendum
+
+Date: 31 December 2026
+
+A local borrower_access ownership mapping was created for the test.
+Borrower 1 was assigned to admin and not to reviewer.
+
+The reviewer authenticated successfully (login response HTTP 302).
+Despite not being assigned borrower 1, the reviewer received:
+
+- GET /borrower/1 – HTTP 200 OK
+- GET /api/borrowers/1 – HTTP 200 OK
+
+The routes do not enforce the ownership mapping. This confirms a
+record-level authorisation failure in the local fictional application.
+
+Evidence: task-2-evidence/runtime/idor-verification.md
+Evidence log: E-11
+
+Scope: Local Ubuntu WSL2 and fictional sample records only.

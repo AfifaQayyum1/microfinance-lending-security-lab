@@ -94,23 +94,29 @@ This finding documents historical code, not a current
 hardcoded fallback. The existing admin password was not
 rotated as part of this change. No production system was accessed.
 
-## W-05 – Session Cookie Hardening Not Configured
+## W-05 – Weak Session Cookie Configuration
 
 File: app.py
-Reference: Runtime Flask configuration inspection
+Reference: Intentional Task 2 lab configuration
+Evidence: runtime/cookie-config-task2.txt
 
 Observation:
-SESSION_COOKIE_SECURE was False and
-SESSION_COOKIE_SAMESITE was None in the local test
-configuration. SESSION_COOKIE_HTTPONLY was True.
+The current local Flask configuration has:
+- SESSION_COOKIE_HTTPONLY = False
+- SESSION_COOKIE_SECURE = False
+- SESSION_COOKIE_SAMESITE = None
+
+These settings were intentionally configured as weak
+for the local Task 2 security assessment.
 
 Potential Impact:
-A production HTTPS deployment should use appropriate
-cookie protections to reduce exposure of session cookies.
+In an unsuitable deployment, missing cookie protections
+could increase exposure of session cookies to client-side
+scripts or insecure transport.
 
 Limitation:
-This is a configuration observation. It is not proof
-of session hijacking or unauthorized session access.
+This is a configuration finding. No session theft,
+hijacking or unauthorised session access was demonstrated.
 
 ## Preliminary Risk Ranking
 
@@ -129,13 +135,31 @@ It is not a ranking of confirmed exploitation.
 - Testing was limited to the locally hosted lab application.
 - All borrower records are fictional and synthetic.
 - No external systems or real customer data were tested.
-- Successful authenticated requests do not independently
-  prove unauthorized access.
-- W-02 and W-03 are code-review observations, not verified
-  unauthorized-access demonstrations.
+- E-01 to E-10 include authenticated observations and configuration
+  checks; E-11 separately verifies unauthorized record access.
+- W-02 and W-03 were verified through the local ownership-mapping test
+  documented in E-11.
 - The borrower search uses parameterized SQL queries.
 - SQL injection was not demonstrated.
 - W-04 was verified through historical Git evidence.
 - W-05 was identified through runtime configuration inspection.
 - These findings should not be interpreted as proof that
   a real financial system is vulnerable.
+
+## W-02/W-03 – Verification Addendum (31 December 2026)
+
+The earlier code-review-only limitation has been updated following a
+local ownership-mapping test.
+
+A borrower_access mapping assigned borrower 1 to admin and not reviewer.
+The authenticated reviewer nevertheless received:
+
+- GET /borrower/1 – HTTP 200 OK
+- GET /api/borrowers/1 – HTTP 200 OK
+
+The detail and API routes do not enforce the ownership mapping.
+This demonstrates a record-level authorisation failure in this
+fictional local lab.
+
+See runtime/idor-verification.md and evidence-log.md E-11.
+This does not establish access to real customer records or external systems.

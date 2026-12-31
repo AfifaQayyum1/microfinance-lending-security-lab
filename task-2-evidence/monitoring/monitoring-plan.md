@@ -1,7 +1,7 @@
-# Failed Login Monitoring Plan
+# Application Security Monitoring Plan
 
 ## Purpose
-Monitor local application authentication logs for repeated failed login events.
+Monitor the local lab authentication log for repeated failed login events. This implementation currently detects failed logins only.
 
 ## Detection Rule
 - Event: FAILED_LOGIN
@@ -23,6 +23,15 @@ The script was tested using fictional sample authentication events.
 - The sample log contains fictional events.
 - This test does not prove detection on a production system.
 - Real deployment would require approved log collection, access controls, and alert review.
+
+## Additional Monitoring Recommendations
+
+The current script does not detect the following events:
+- Repeated requests for borrower records outside assigned ownership.
+- Unusual borrower API access patterns.
+- Unexpected application errors or input-validation failures.
+
+These require suitable application audit events and separate detection rules before they can be claimed as implemented.
 
 ## Recommendation
 Review repeated failed login alerts, investigate suspicious activity through approved procedures, and protect authentication logs from unauthorised modification.
