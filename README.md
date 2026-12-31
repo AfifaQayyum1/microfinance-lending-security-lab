@@ -107,6 +107,9 @@ Improved the borrower dashboard layout and styling. Added responsive summary car
 
 ## Task 2 – Security Assessment Evidence
 
+- `task-2-evidence/remediation/before-after-comparison.md` – Before/after security comparison.
+- `task-2-evidence/monitoring/detection-test-report.md` – Failed-login detection test evidence.
+
 The following defensive review documents are available:
 
 - `task-2-evidence/weaknesses.md` – Security weaknesses register and preliminary risk ranking.
