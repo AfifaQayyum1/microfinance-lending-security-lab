@@ -111,7 +111,7 @@ The following defensive review documents are available:
 
 - `task-2-evidence/weaknesses.md` – Security weaknesses register and preliminary risk ranking.
 - `task-2-evidence/evidence-log.md` – Local assessment evidence log.
-- `task-2-evidence/findings-report.md` – Final findings report with evidence, attacker-gain ranking and verification limitations.
+- `task-2-evidence/findings-report.md` – Findings report with collected evidence, attacker-gain ranking and verification limitations.
 - `task-2-evidence/remediation/remediation-report.md` – Security configuration changes and review.
 - `task-2-evidence/runtime/authorization-schema-review.md` – User roles and borrower ownership schema review.
 - `task-2-evidence/runtime/cookie-config-after.txt` – Runtime cookie configuration evidence.
