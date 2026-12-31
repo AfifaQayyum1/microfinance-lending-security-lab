@@ -187,3 +187,25 @@ remains parameterized. This entry is pending further
 verification and is not a confirmed vulnerability.
 
 No SQL injection or data exposure is claimed.
+## W-05 – Weak Session Cookie Configuration
+
+File: app.py
+Reference: Lines 24–26
+Evidence: runtime/cookie-config-task2.txt
+
+Observed configuration:
+- SESSION_COOKIE_HTTPONLY = False
+- SESSION_COOKIE_SECURE = False
+- SESSION_COOKIE_SAMESITE = None
+
+Security impact:
+These settings do not provide the recommended
+browser-side protections for session cookies.
+
+Verification:
+The configuration was confirmed in the original
+local Flask application.
+
+Limitation:
+No session theft or session hijacking was performed
+or demonstrated.
