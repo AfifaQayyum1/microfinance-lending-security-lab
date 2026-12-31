@@ -23,7 +23,12 @@ The review was limited to a locally hosted application using fictional borrower 
 - Restrict borrower records according to the user's authorised responsibilities.
 - Display only the information required for each role.
 
-**Verification:** Record-level access restrictions have not yet been independently tested.
+**Verification:** The original dashboard displayed 25 fictional
+borrower records to the authenticated test account.
+The fixed dashboard tests confirmed that admin sees 13 assigned
+records and reviewer sees 12 assigned records, with zero
+cross-user records visible.
+Evidence: evidence-log.md and remediation/fixed-dashboard-cookie-test.md.
 
 ### W-02 – Borrower Detail Authorisation
 
@@ -34,7 +39,12 @@ The review was limited to a locally hosted application using fictional borrower 
 - Verify that users can access only records permitted by their assigned role.
 - Return an appropriate access-denied response when permission is absent.
 
-**Verification:** Code-review observation only.
+**Verification:** E-11 confirmed that the reviewer received
+HTTP 200 for a borrower assigned to admin, not reviewer.
+The fixed application authorization retest returned HTTP 403
+for another user's borrower record.
+Evidence: runtime/idor-verification.md and
+remediation/fixed-authorization-test.md.
 
 ### W-03 – Borrower API Authorisation
 
@@ -45,7 +55,11 @@ The review was limited to a locally hosted application using fictional borrower 
 - Return only the minimum necessary borrower information.
 - Review API responses for unnecessary sensitive fields.
 
-**Verification:** Code-review observation only.
+**Verification:** E-11 confirmed the same authorization gap
+in the original borrower API. The fixed application returned
+HTTP 403 for another user's borrower API request.
+Evidence: runtime/idor-verification.md and
+remediation/fixed-authorization-test.md.
 
 ### W-04 – Hardcoded Fallback Secret
 
@@ -63,20 +77,48 @@ The review was limited to a locally hosted application using fictional borrower 
 
 ### W-05 – Session Cookie Configuration
 
-**Observation:** Local runtime configuration showed:
-- SESSION_COOKIE_HTTPONLY=True
+**Original observation:**
+The original assessment application used:
+- SESSION_COOKIE_HTTPONLY=False
 - SESSION_COOKIE_SECURE=False
 - SESSION_COOKIE_SAMESITE=None
 
-**Recommendation:**
-- Enable Secure cookies for HTTPS deployment.
-- Configure an appropriate SameSite policy.
-- Keep HttpOnly enabled.
-- Review session expiration and logout behaviour.
+**Remediation implemented in fixed_app.py:**
+- SESSION_COOKIE_HTTPONLY=True
+- SESSION_COOKIE_SECURE=False
+- SESSION_COOKIE_SAMESITE=Lax
 
-**Verification:** Current runtime configuration was saved in `task-2-evidence/runtime/cookie-config-after.txt`. HttpOnly is enabled. Secure and SameSite settings still need improvement. No session compromise was demonstrated.
+**Verification:**
+The fixed dashboard and cookie test passed.
+HttpOnly and SameSite protections were verified.
+Secure remains False because the application uses local HTTP.
 
-## 3. SQL Search Review
+Secure must be enabled for HTTPS production deployment.
+
+No session compromise or hijacking was demonstrated.
+
+## 3. Fixed Application Authorization Retest
+
+The separate fixed application was tested using fictional
+admin and reviewer accounts.
+
+- Own borrower detail: HTTP 200.
+- Other user's borrower detail: HTTP 403.
+- Own borrower API: HTTP 200.
+- Other user's borrower API: HTTP 403.
+- Dashboard access: HTTP 200.
+- Cross-user dashboard records: 0.
+
+**Overall result:** PASS.
+
+Evidence:
+- remediation/fixed-authorization-test.md
+- remediation/fixed-dashboard-cookie-test.md
+
+These results apply to the separate fixed application,
+not the original assessment application.
+
+## 4. SQL Search Review
 
 The borrower search uses parameterized SQL queries.
 
@@ -84,7 +126,7 @@ The borrower search uses parameterized SQL queries.
 
 **Verification:** SQL injection was not demonstrated.
 
-## 4. Monitoring Recommendations
+## 5. Monitoring Recommendations
 
 - Monitor repeated failed login attempts.
 - Review unusual authentication activity.
@@ -93,17 +135,23 @@ The borrower search uses parameterized SQL queries.
 - Review application errors and unexpected API activity.
 - Protect logs from unauthorised modification.
 
-## 5. Current Limitations
+## 6. Current Limitations
 
 - The application uses fictional sample data.
 - Testing was restricted to the local Ubuntu WSL2 environment.
 - Some findings are code-review observations rather than independently verified vulnerabilities.
 - The hardcoded fallback secret remediation has been implemented and configuration loading verified.
-- Session-cookie hardening remains pending; current runtime values are documented.
-- Borrower-level authorization changes have not been implemented or independently tested.
+- HttpOnly and SameSite protections passed in the fixed application.
+- Secure cookies must be enabled for HTTPS production deployment.
+- The original application retains its weak cookie configuration.
+- Borrower-level authorization was implemented in fixed_app.py
+  and verified using local Flask test-client tests.
+- The original app.py retains the documented authorization gaps.
+- SQL injection was not demonstrated.
+- No production penetration test was performed.
 - No complete measured before/after security comparison is available yet.
 
-## 6. Conclusion
+## 7. Conclusion
 
 The review identified areas where access control, secret management, session configuration, and monitoring should be strengthened.
 

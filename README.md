@@ -46,14 +46,21 @@ The original assessment application is preserved.
 
 ## Security Findings
 
-- Broken record-level access control.
-- Cross-user borrower record access.
-- Weak session cookie configuration.
-- Historical hardcoded secret configuration, removed from the current version.
+The local assessment documented the following findings:
 
-The tested search query used parameterized SQL. SQL injection was not established.
+- Broad dashboard data exposure.
+- Borrower detail record-level authorization gap.
+- Borrower API record-level authorization gap.
+- Historical hardcoded fallback secret, removed from current code.
+- Weak session cookie configuration in the original assessment app.
 
-Evidence is available in `task-2-evidence/weaknesses.md`, `findings-report.md` and `evidence-log.md`.
+The original search query uses parameterized SQL.
+SQL injection was not demonstrated and is not reported
+as a confirmed vulnerability.
+
+Evidence is available in `task-2-evidence/`.
+See `weaknesses.md`, `findings-report.md`, and `evidence-log.md`
+for findings, verification details, and limitations.
 
 ## Remediation Results
 
