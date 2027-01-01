@@ -36,15 +36,13 @@ Normal borrower search passed. Injection-looking input was treated as literal se
 SQL injection was not demonstrated in the original assessment. This is therefore recorded as parameterized-query verification and regression testing, not as a confirmed vulnerability fix.
 
 Additional query review and test details are documented in `task-3-evidence/sql-injection-test.md`.
-- task-3-evidence/secret-management-test.md
-
 ## 4. Application Secret
 
-The hardcoded fallback secret was removed from the current application code. The application loads LAB_SECRET_KEY from local configuration and refuses to start if it is missing.
+The hardcoded fallback secret was removed from the current application code. The application loads `LAB_SECRET_KEY` from local configuration and refuses to start if it is missing.
 
-The local key was rotated and verified without displaying its value. The .env file is excluded from Git and has restricted local permissions.
+The local key was rotated and verified without displaying its value. The `.env` file is excluded from Git and has restricted local permissions.
 
-**Git history limitation:** An earlier commit contained the historical hardcoded secret. It remains in repository history; history rewriting and complete removal have not been performed. Administrator password rotation has not been confirmed.
+**Git history cleanup:** An earlier commit contained the historical hardcoded secret. The repository history was rewritten using git-filter-repo. All 46 reachable commits were scanned after rewriting, with zero matches for the old secret. The rewritten main branch was force-pushed to GitHub and the local and remote commit IDs were verified to match. Public forks, existing clones, and external copies may still retain the old history. Administrator password rotation has not been confirmed.
 
 ## 5. Accepted Trade-off
 
@@ -61,19 +59,19 @@ Secure=True requires HTTPS for the session cookie to be sent. Local development 
 
 Session cookie settings, borrower ownership checks, and parameterized search handling passed the documented local retests. Current application secret management was improved and the local key was rotated.
 
-Historical secret exposure in Git history and unconfirmed administrator password rotation remain limitations. This review does not claim a production security assessment.
+The rewritten repository history contains zero matches for the old secret. Public forks, existing clones, and external copies may still retain previous history. Administrator password rotation remains unconfirmed. This review does not claim a production security assessment.
 
 ## 8. Fix Commit and Retest Mapping
 
 | Finding or control | Fix commit | Retest evidence | Result |
 |---|---|---|---|
-| Session cookie security settings | `0feef04` | `cfa5bf3` | PASS |
-| Dashboard ownership filtering | `4909011` | `04bfdff` | PASS |
-| Borrower detail ownership check | `4909011` | `04bfdff` | PASS |
-| Borrower API ownership check | `4909011` | `04bfdff` | PASS |
-| Parameterized SQL query handling | Already present in inspected code | `6b4a4b4`, `4ebe563` | VERIFIED |
-| Hardcoded application secret removal | `1b1fc90` | Local configuration and startup checks | PASS |
+| Session cookie security settings | `a997f2c` | `b073800` | PASS |
+| Dashboard ownership filtering | `48e2cb6` | `bf8dc81` | PASS |
+| Borrower detail ownership check | `48e2cb6` | `bf8dc81` | PASS |
+| Borrower API ownership check | `48e2cb6` | `bf8dc81` | PASS |
+| Parameterized SQL query handling | Already present in inspected code | `b878a82`, `016812f` | VERIFIED |
+| Hardcoded application secret removal | `e08f687` | Local configuration and startup checks | PASS |
 
 The SQL query handling was verified, not recorded as a confirmed vulnerability fix.
 
-The local secret was rotated separately because `.env` is excluded from Git. The historical secret remains in Git history; repository history cleanup has not been performed.
+The local secret was rotated separately because `.env` is excluded from Git. Repository history was rewritten and verified: 46 commits scanned, zero matches for the old secret. The rewritten main branch was pushed to GitHub.
