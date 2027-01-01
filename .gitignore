@@ -16,3 +16,5 @@ instance/
 
 # Local README backup
 README-backup.md
+
+local-certs/
