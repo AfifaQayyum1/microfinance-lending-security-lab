@@ -90,6 +90,19 @@ Configure the local LAB_SECRET_KEY environment variable before running `python a
 
 The fixed application uses a separate local `fixed_database.db`. Database files are excluded from Git.
 
+## Task 3 – Security Review
+
+Task 3 review and local retest evidence are available in `task-3-evidence/`.
+
+- Session cookie flags: HttpOnly, Secure and SameSite=Lax verified.
+- Borrower ownership checks: dashboard, detail and API retests passed.
+- Parameterized search query handling verified; SQL injection was not demonstrated in the original assessment.
+- Local LAB_SECRET_KEY rotated and verified; `.env` excluded from Git.
+- Historical secret remains in Git history; history rewriting has not been performed.
+- Administrator password rotation is not confirmed.
+
+See `task-3-evidence/security-review.md` for changes, retest results, accepted trade-off and limitations.
+
 ## Current Status
 
-Fixed-version authorization, dashboard filtering and cookie checks have passed. Final repository review and demonstration recording remain pending.
+Task 3 local security review and documented retests are complete. Historical Git secret exposure and administrator password rotation remain limitations. Task 4 and the final demonstration remain pending.
