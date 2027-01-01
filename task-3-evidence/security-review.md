@@ -29,9 +29,13 @@ Retest results:
 
 ## 3. SQL Query Verification
 
-The dashboard search uses parameterized SQL and passes the search value separately. Normal search worked, and injection-looking input was treated as a literal search value.
+The SQL queries inspected in `fixed_app.py` use parameterized values, including login, borrower registration, dashboard search and counts, ownership checks, borrower detail, and API repayment queries.
 
-SQL injection was not demonstrated in the original assessment, so this is recorded as verification of parameterized query handling, not as a confirmed vulnerability fix.
+Normal borrower search passed. Injection-looking input was treated as literal search text, with no unauthorized extra rows returned in the temporary test database.
+
+SQL injection was not demonstrated in the original assessment. This is therefore recorded as parameterized-query verification and regression testing, not as a confirmed vulnerability fix.
+
+Additional query review and test details are documented in `task-3-evidence/sql-injection-test.md`.
 
 ## 4. Application Secret
 
