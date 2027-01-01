@@ -60,3 +60,18 @@ Secure=True requires HTTPS for the session cookie to be sent. Local development 
 Session cookie settings, borrower ownership checks, and parameterized search handling passed the documented local retests. Current application secret management was improved and the local key was rotated.
 
 Historical secret exposure in Git history and unconfirmed administrator password rotation remain limitations. This review does not claim a production security assessment.
+
+## 8. Fix Commit and Retest Mapping
+
+| Finding or control | Fix commit | Retest evidence | Result |
+|---|---|---|---|
+| Session cookie security settings | `0feef04` | `cfa5bf3` | PASS |
+| Dashboard ownership filtering | `4909011` | `04bfdff` | PASS |
+| Borrower detail ownership check | `4909011` | `04bfdff` | PASS |
+| Borrower API ownership check | `4909011` | `04bfdff` | PASS |
+| Parameterized SQL query handling | Already present in inspected code | `6b4a4b4`, `4ebe563` | VERIFIED |
+| Hardcoded application secret removal | `1b1fc90` | Local configuration and startup checks | PASS |
+
+The SQL query handling was verified, not recorded as a confirmed vulnerability fix.
+
+The local secret was rotated separately because `.env` is excluded from Git. The historical secret remains in Git history; repository history cleanup has not been performed.
