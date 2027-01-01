@@ -36,6 +36,7 @@ Normal borrower search passed. Injection-looking input was treated as literal se
 SQL injection was not demonstrated in the original assessment. This is therefore recorded as parameterized-query verification and regression testing, not as a confirmed vulnerability fix.
 
 Additional query review and test details are documented in `task-3-evidence/sql-injection-test.md`.
+- task-3-evidence/secret-management-test.md
 
 ## 4. Application Secret
 
@@ -54,6 +55,7 @@ Secure=True requires HTTPS for the session cookie to be sent. Local development 
 - task-3-evidence/session-security-test.md
 - task-3-evidence/authorization-tests.md
 - task-3-evidence/sql-injection-test.md
+- task-3-evidence/secret-management-test.md
 
 ## 7. Overall Result
 
