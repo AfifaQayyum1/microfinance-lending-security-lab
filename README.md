@@ -106,3 +106,68 @@ See `task-3-evidence/security-review.md` for changes, retest results, accepted t
 ## Current Status
 
 Task 3 local security review and documented retests are complete. Historical Git secret exposure and administrator password rotation remain limitations. Task 4 and the final demonstration remain pending.
+
+## Task 3 – Security Fixes and Verification
+
+### 1. Borrower Ownership and Access Control
+
+The fixed application enforces borrower ownership at three points:
+
+- Dashboard filtering: `fixed_app.py`, lines 116–160.
+  The dashboard joins `borrowers` with `borrower_access` and filters
+  records using the authenticated user's session ID.
+
+- Borrower detail page: `fixed_app.py`, lines 216–244.
+  The `borrower_detail()` route checks the authenticated user's
+  ownership before returning borrower details or repayment records.
+
+- Borrower API: `fixed_app.py`, lines 247–265.
+  The `borrower_api()` route performs the same ownership check
+  before returning borrower data.
+
+Retest evidence: `task-3-evidence/authorization-tests.md`
+
+Results:
+- Dashboard assigned-record isolation: PASS
+- Unauthorized borrower detail request: HTTP 403
+- Unauthorized borrower API request: HTTP 403
+
+All authorization tests used synthetic records in a temporary
+local database.
+
+### 2. Application Secret Removal and Rotation
+
+The hardcoded application secret was removed from `app.py`.
+The application now loads `LAB_SECRET_KEY` from local configuration
+and refuses to start if it is missing.
+
+The local `LAB_SECRET_KEY` was rotated. Its value was verified
+without displaying it. The `.env` file is excluded from Git
+and has restricted local permissions.
+
+Git history was rewritten using `git-filter-repo` to remove the
+historical hardcoded secret from reachable repository history.
+All 46 reachable commits were scanned after rewriting, with
+zero matches for the old secret. The rewritten history was
+force-pushed to GitHub.
+
+Old clones, public forks, and external copies may still contain
+previous repository history.
+
+Further evidence: `task-3-evidence/secret-management-test.md`
+
+### 3. Security Review and Retest Mapping
+
+The security review, accepted trade-off, fix commit mapping,
+and verification results are documented in:
+
+`task-3-evidence/security-review.md`
+
+Detailed test evidence:
+- `task-3-evidence/session-security-test.md`
+- `task-3-evidence/authorization-tests.md`
+- `task-3-evidence/sql-injection-test.md`
+- `task-3-evidence/secret-management-test.md`
+
+SQL parameterization was verified in the inspected code.
+SQL injection was not demonstrated in the original assessment.
